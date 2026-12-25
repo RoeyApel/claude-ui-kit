@@ -1,6 +1,6 @@
 # claude-ui-kit
 
-Designs for cards and tables that Claude shows inside its messages. Each design is one CSS file, so Claude only has to type the content and not the styling.
+Designs for the visuals that Claude shows inside its messages, such as cards and tables. Each design is one CSS file, so Claude only has to type the content and not the styling.
 
 | Design | What it is |
 |---|---|
