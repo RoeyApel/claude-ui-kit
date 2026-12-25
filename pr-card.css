@@ -1,7 +1,8 @@
 /* PR card: pull requests grouped into colored sections (Needs you, Ready to merge, Waiting, Drafts).
    The sections come from each row's status class: r = needs you, g = ready, y = waiting, d = draft.
    Rows must already be sorted in that order. Colors come from the Claude app's own variables,
-   so light and dark mode both work. It has no outer border, because the app draws a frame around it. */
+   so light and dark mode both work. Add the class "other" for someone else's pull requests.
+   It has no outer border, because the app draws a frame around it. */
 
 /* Base */
 .pr-card{container-type:inline-size;font-size:14px;line-height:1.45}
@@ -30,6 +31,7 @@
 .pr-card tr:nth-child(1 of :has(.r,.g,.y,.d)){margin-top:0}
 .pr-card tr:nth-child(1 of :has(.r))::before,.pr-card tr:nth-child(1 of :has(.g))::before,.pr-card tr:nth-child(1 of :has(.y))::before,.pr-card tr:nth-child(1 of :has(.d))::before{grid-column:1/-1;margin:0 -16px 9px;padding:7px 16px;border-radius:8px;background:var(--t);color:var(--c);font-size:13px;font-weight:500}
 .pr-card tr:has(.r)::before{content:"Needs you"}
+.pr-card.other tr:has(.r)::before{content:"Needs them"}
 .pr-card tr:has(.g)::before{content:"Ready to merge"}
 .pr-card tr:has(.y)::before{content:"Waiting"}
 .pr-card tr:has(.d)::before{content:"Drafts"}

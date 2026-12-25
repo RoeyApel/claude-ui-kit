@@ -4,12 +4,12 @@ Designs for cards and tables that Claude shows inside its messages. Each design 
 
 | Design | What it is |
 |---|---|
-| `pr-card.css` | Pull requests grouped into colored sections by status |
+| `pr-card.css` | Pull requests grouped into colored sections by status. Use `class="pr-card other"` for someone else's |
 
 ## Use a design
 
 ```html
-<link rel=stylesheet href=https://cdn.jsdelivr.net/gh/RoeyApel/claude-ui-kit@1.2.0/pr-card.css>
+<link rel=stylesheet href=https://cdn.jsdelivr.net/gh/RoeyApel/claude-ui-kit@1.3.0/pr-card.css>
 <div class=pr-card><table>
 <tr><th>PR<th>Repo<th>What it does<th>Status
 <tr><td><a href=https://github.com/acme/my-app/pull/42>#42 Fix login crash</a><td>my-app<td>Stops the crash when the token expires<td><b class=r>CI failing</b><small>lint</small>
