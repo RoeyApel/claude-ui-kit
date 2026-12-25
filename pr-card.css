@@ -1,7 +1,7 @@
 /* PR card: pull requests grouped into colored sections (Needs you, Ready to merge, Waiting, Drafts).
    The sections come from each row's status class: r = needs you, g = ready, y = waiting, d = draft.
    Rows must already be sorted in that order. Colors come from the Claude app's own variables,
-   so light and dark mode both work. */
+   so light and dark mode both work. It has no outer border, because the app draws a frame around it. */
 
 /* Base */
 .pr-card{container-type:inline-size;font-size:14px;line-height:1.45}
@@ -17,7 +17,7 @@
 .pr-card b{font-size:12px;font-weight:500;color:var(--c)}
 
 /* Rows and sections */
-.pr-card tr{display:grid;grid-template-columns:minmax(0,1fr) auto 190px;grid-template-rows:auto 1fr;gap:2px 16px;padding:11px 16px;border:1px solid var(--border-strong);border-width:0 1px 1px;background:var(--surface-2)}
+.pr-card tr{display:grid;grid-template-columns:minmax(0,1fr) auto 190px;grid-template-rows:auto 1fr;gap:2px 16px;padding:11px 16px;border-bottom:1px solid var(--border-strong)}
 .pr-card tr:first-child{display:none}
 .pr-card tr:hover td:first-child a{color:var(--text-accent)}
 .pr-card td:nth-child(1){grid-area:auto/1}
@@ -26,13 +26,13 @@
 .pr-card td:nth-child(4){grid-column:3;grid-row:var(--row,1)/span 2}
 .pr-card b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--f);margin-right:7px}
 .pr-card small{margin:2px 0 0 15px}
-.pr-card tr:nth-child(1 of :has(b)),.pr-card tr:nth-child(1 of :has(.r)),.pr-card tr:nth-child(1 of :has(.g)),.pr-card tr:nth-child(1 of :has(.y)),.pr-card tr:nth-child(1 of :has(.d)){--row:2;grid-template-rows:auto auto 1fr;margin-top:14px;padding-top:0;border-top-width:1px;border-radius:12px 12px 0 0}
-.pr-card tr:nth-child(1 of :has(b)){margin-top:0}
-.pr-card tr:nth-child(1 of :has(.r))::before,.pr-card tr:nth-child(1 of :has(.g))::before,.pr-card tr:nth-child(1 of :has(.y))::before,.pr-card tr:nth-child(1 of :has(.d))::before{grid-column:1/-1;margin:0 -16px 9px;padding:7px 16px;border-radius:11px 11px 0 0;background:var(--t);color:var(--c);font-size:13px;font-weight:500}
+.pr-card tr:nth-child(1 of :has(b)),.pr-card tr:nth-child(1 of :has(.r)),.pr-card tr:nth-child(1 of :has(.g)),.pr-card tr:nth-child(1 of :has(.y)),.pr-card tr:nth-child(1 of :has(.d)){--row:2;grid-template-rows:auto auto 1fr;margin-top:14px;padding-top:0}
+.pr-card tr:nth-child(1 of :has(.r,.g,.y,.d)){margin-top:0}
+.pr-card tr:nth-child(1 of :has(.r))::before,.pr-card tr:nth-child(1 of :has(.g))::before,.pr-card tr:nth-child(1 of :has(.y))::before,.pr-card tr:nth-child(1 of :has(.d))::before{grid-column:1/-1;margin:0 -16px 9px;padding:7px 16px;border-radius:8px;background:var(--t);color:var(--c);font-size:13px;font-weight:500}
 .pr-card tr:has(.r)::before{content:"Needs you"}
 .pr-card tr:has(.g)::before{content:"Ready to merge"}
 .pr-card tr:has(.y)::before{content:"Waiting"}
 .pr-card tr:has(.d)::before{content:"Drafts"}
 .pr-card tr:not(:nth-child(1 of :has(.r)),:nth-child(1 of :has(.g)),:nth-child(1 of :has(.y)),:nth-child(1 of :has(.d)))::before{display:none}
-.pr-card tr:nth-last-child(1 of :has(.r)),.pr-card tr:nth-last-child(1 of :has(.g)),.pr-card tr:nth-last-child(1 of :has(.y)),.pr-card tr:nth-last-child(1 of :has(.d)){border-bottom-left-radius:12px;border-bottom-right-radius:12px}
+.pr-card tr:nth-last-child(1 of :has(.r)),.pr-card tr:nth-last-child(1 of :has(.g)),.pr-card tr:nth-last-child(1 of :has(.y)),.pr-card tr:nth-last-child(1 of :has(.d)){border-bottom:0}
 @container(max-width:520px){.pr-card tr{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:none!important}.pr-card td:nth-child(4){grid-column:1/-1;grid-row:auto;margin-top:5px}}
