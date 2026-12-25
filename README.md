@@ -5,6 +5,7 @@ Designs for cards and tables that Claude shows inside its messages. Each design 
 | Design | What it is |
 |---|---|
 | `pr-card.css` | Pull requests grouped into colored sections by status. Use `class="pr-card other"` for someone else's |
+| `review-card.css` | Review comments on a pull request, grouped into colored bands, with checkboxes, choices and the exact comment. Works together with the HTML and script of the skill that shows it |
 
 ## Use a design
 
