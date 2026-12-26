@@ -6,6 +6,7 @@ Designs for the visuals that Claude shows inside its messages, such as cards and
 |---|---|
 | `pr-card.css` | Pull requests grouped into colored sections by status |
 | `review-card.css` | Review comments on a pull request, grouped into colored bands, with checkboxes, choices and the exact comment. Works together with the HTML and script of the skill that shows it |
+| `findings-card.css` | Findings of a review, grouped into problems and improvements, each explained in full with the same choices under it. Works together with the HTML and script of the skill that shows it |
 
 ## Use a design
 
